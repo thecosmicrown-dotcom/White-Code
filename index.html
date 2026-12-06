@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101d2b">
+<title>Emergency Room — Simulasi IGD</title>
+<style>
+:root{--bg:#0b1420;--panel:#142235;--panel2:#1a2c42;--line:#2b4058;--text:#edf4fb;--muted:#9fb0c3;--cyan:#69d5dc;--green:#5bd3a0;--amber:#f2bd65;--red:#f07878}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#0b1420,#101e2d 55%,#0c1723);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+button,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:12px;padding:11px 15px;background:#20364d;color:var(--text);font-weight:650}button:hover{filter:brightness(1.13)}button:focus-visible,select:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.shell{max-width:1120px;margin:auto;padding:22px 16px 50px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:13px;background:linear-gradient(145deg,#68d8df,#2c7d9a);display:grid;place-items:center;color:#08202a;font-size:23px;font-weight:900}.brand h1{font-size:18px;letter-spacing:.08em;margin:0}.brand p{margin:2px 0 0;color:var(--muted);font-size:11px;letter-spacing:.16em}.pill{border:1px solid var(--line);color:var(--muted);padding:7px 11px;border-radius:999px;font-size:12px}
+.grid{display:grid;grid-template-columns:1.5fr .8fr;gap:16px}.panel{background:rgba(20,34,53,.94);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 16px 40px #0002}.hero{padding:28px;background:radial-gradient(ellipse at 90% 0%,#28516a55,transparent 45%),var(--panel)}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:.18em;font-weight:800}.hero h2{font-size:clamp(27px,5vw,42px);line-height:1.08;margin:9px 0 12px}.muted{color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}.stat{background:#0d1a29;border:1px solid var(--line);padding:13px;border-radius:13px}.stat strong{display:block;font-size:23px}.stat span{color:var(--muted);font-size:11px}
+h3{margin:0 0 12px;font-size:17px}.section{margin-top:16px}.role-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.role{background:#102033;text-align:left;padding:14px;border-radius:13px}.role.selected{border-color:var(--cyan);box-shadow:inset 0 0 0 1px var(--cyan);background:#173448}.role small{display:block;color:var(--muted);font-weight:400;margin-top:4px}.primary{background:linear-gradient(100deg,#57c9d1,#4c9eb9);color:#09212a;border:0}.wide{width:100%;margin-top:14px}.case-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.tag{font-size:11px;padding:5px 9px;border-radius:999px;background:#47351e;color:#ffd58c;border:1px solid #72542c}.tag.red{background:#482626;color:#ffaaaa;border-color:#743c3c}.tag.green{background:#173b34;color:#8ce5c0;border-color:#286554}
+.patient{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:16px 0}.datum{background:#0d1a29;padding:11px;border-radius:11px;border:1px solid #24384d}.datum span{display:block;color:var(--muted);font-size:11px}.datum strong{font-size:14px}.choices{display:grid;gap:9px;margin-top:15px}.choice{text-align:left;background:#102033;padding:14px}.choice small{display:block;color:var(--muted);font-weight:400;margin-top:4px}.feedback{padding:14px;border-radius:12px;background:#102d32;border:1px solid #28615c;margin-top:14px}.feedback.bad{background:#35252a;border-color:#70434b}.hidden{display:none!important}.toolbar{display:flex;gap:8px;flex-wrap:wrap}.toolbar button{font-size:12px;padding:8px 11px}.progress{height:7px;background:#0b1724;border-radius:99px;overflow:hidden;margin:10px 0 18px}.progress div{height:100%;background:linear-gradient(90deg,var(--cyan),var(--green));width:0;transition:width .3s}
+.list{padding-left:18px;color:var(--muted)}.list li{margin:7px 0}.foot{font-size:11px;color:var(--muted);text-align:center;margin-top:22px}.notice{border-left:3px solid var(--amber);padding:10px 13px;background:#30291f;border-radius:0 10px 10px 0;color:#ead5b1;font-size:12px;margin-top:15px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.top{align-items:flex-start}.stats{grid-template-columns:repeat(3,1fr)}.panel{padding:16px}.hero{padding:22px}.role-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:420px){.patient{grid-template-columns:1fr 1fr}.pill{font-size:10px}.brand h1{font-size:15px}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="top">
+    <div class="brand"><div class="logo">+</div><div><h1>EMERGENCY ROOM</h1><p>HOSPITAL SIMULATION • PROTOTYPE 0.1</p></div></div>
+    <div class="pill">MODE: EDUKASI</div>
+  </header>
+
+  <main id="intro" class="grid">
+    <section class="panel hero">
+      <div class="eyebrow">SIMULASI INSTALASI GAWAT DARURAT</div>
+      <h2>Keputusan tepat.<br>Tim yang tanggap.</h2>
+      <p class="muted">Kelola alur pasien, bekerja lintas peran, dan hadapi skenario IGD dalam simulasi edukatif.</p>
+      <div class="stats">
+        <div class="stat"><strong>04</strong><span>SKENARIO AWAL</span></div>
+        <div class="stat"><strong>04</strong><span>PERAN TIM</span></div>
+        <div class="stat"><strong>100%</strong><span>BERBASIS WEB</span></div>
+      </div>
+      <div class="notice">Ini adalah game edukasi fiktif, bukan alat diagnosis atau panduan tindakan medis. Dalam keadaan nyata, ikuti protokol fasilitas dan arahan tenaga kesehatan berwenang.</div>
+    </section>
+    <section class="panel">
+      <div class="eyebrow">MULAI SHIFT</div>
+      <h3 style="margin-top:7px">Pilih peran awalmu</h3>
+      <p class="muted" style="font-size:13px">Kamu bisa berganti peran kapan saja. Setiap peran melihat fokus tugas yang berbeda.</p>
+      <div class="role-grid" id="rolePicker">
+        <button class="role selected" data-role="Dokter IGD">⚕ Dokter IGD<small>Evaluasi klinis & koordinasi</small></button>
+        <button class="role" data-role="Perawat IGD">✚ Perawat IGD<small>Asesmen & pemantauan</small></button>
+        <button class="role" data-role="Petugas Triage">▤ Petugas Triage<small>Prioritas & alur pasien</small></button>
+        <button class="role" data-role="Koordinator IGD">▦ Koordinator IGD<small>Tim & kapasitas ruangan</small></button>
+      </div>
+      <button class="primary wide" id="startBtn">Mulai shift →</button>
+    </section>
+  </main>
+
+  <main id="game" class="hidden">
+    <div class="grid">
+      <section class="panel">
+        <div class="case-head"><div><div class="eyebrow">SHIFT BERLANGSUNG</div><h2 style="margin:5px 0 0">Ruang penerimaan pasien</h2></div><span class="tag" id="caseCount">KASUS 1/4</span></div>
+        <div class="progress"><div id="progressBar"></div></div>
+        <div class="toolbar"><button id="roleSwitch">Ganti peran</button><button id="restart">Ulangi shift</button></div>
+        <div class="section">
+          <div class="case-head"><h3 id="caseTitle">Pasien baru tiba</h3><span id="severity" class="tag">PERLU ASESMEN</span></div>
+          <p class="muted" id="caseStory"></p>
+          <div class="patient" id="patientData"></div>
+          <h3 id="questionTitle">Apa langkah awal paling tepat dalam simulasi ini?</h3>
+          <div class="choices" id="choices"></div>
+          <div id="feedback" class="feedback hidden" aria-live="polite"></div>
+          <button id="nextBtn" class="primary wide hidden">Kasus berikutnya →</button>
+        </div>
+      </section>
+      <aside class="panel">
+        <div class="eyebrow">PANEL TIM</div>
+        <h3 style="margin-top:6px">Status shift</h3>
+        <div class="datum"><span>PERAN AKTIF</span><strong id="activeRole">Dokter IGD</strong></div>
+        <div class="datum" style="margin-top:9px"><span>SKOR KEPUTUSAN</span><strong id="score">0 poin</strong></div>
+        <div class="datum" style="margin-top:9px"><span>KASUS DISELESAIKAN</span><strong id="completed">0 dari 4</strong></div>
+        <div class="section"><h3>Fokus peran</h3><p class="muted" id="roleFocus" style="font-size:13px"></p></div>
+        <div class="section"><h3>Catatan pembelajaran</h3><ul class="list" id="learning"><li>Kenali informasi pasien.</li><li>Utamakan keselamatan dan komunikasi tim.</li><li>Gunakan protokol resmi dalam praktik nyata.</li></ul></div>
+        <div class="notice">Kasus dan respons dibuat untuk latihan pengambilan keputusan umum. Game tidak memberikan dosis obat, instruksi prosedur, atau pengganti supervisi klinis.</div>
+      </aside>
+    </div>
+  </main>
+  <section id="summary" class="panel hidden" style="margin-top:16px">
+    <div class="eyebrow">SHIFT SELESAI</div><h2>Terima kasih atas tugasmu.</h2><p class="muted" id="summaryText"></p>
+    <button class="primary" id="playAgain">Mainkan shift lagi</button>
+  </section>
+  <footer class="foot">EMERGENCY ROOM • Prototype 0.1 • Dibuat untuk simulasi edukatif</footer>
+</div>
+<script>
+const cases = [
+ {title:"Nyeri dada",severity:"WASPADA TINGGI",level:"red",story:"Seorang pasien dewasa datang dengan keluhan nyeri dada dan pusing. Pasien tampak cemas. Belum ada diagnosis yang dapat dipastikan dari informasi awal.",data:[["Keluhan utama","Nyeri dada"],["Kondisi umum","Tampak cemas"],["Informasi awal","Perlu dikaji"],["Riwayat","Belum diketahui"]],question:"Apa prioritas proses yang paling aman?",options:[
+  ["Segera lakukan penilaian awal terstruktur, pantau kondisi, dan eskalasi kepada klinisi sesuai protokol.","Tepat: keluhan berpotensi serius. Penilaian segera, pemantauan, dan eskalasi tim penting." ,true],
+  ["Menyimpulkan penyebabnya hanya dari keluhan pasien.","Tidak tepat: satu keluhan tidak cukup untuk memastikan diagnosis." ,false],
+  ["Meminta pasien menunggu sampai seluruh antrean selesai.","Tidak tepat: keluhan yang berpotensi serius perlu dinilai berdasarkan urgensi, bukan urutan kedatangan.",false]
+ ],learn:"Keluhan nyeri dada perlu dinilai segera oleh tenaga kesehatan terlatih. Jangan menetapkan diagnosis hanya dari satu gejala."},
+ {title:"Sesak napas",severity:"PERLU PENILAIAN SEGERA",level:"red",story:"Pasien datang dengan keluhan sesak napas yang dirasakan semakin berat. Keluarga menyebut pasien memiliki riwayat gangguan pernapasan, tetapi detailnya belum terverifikasi.",data:[["Keluhan utama","Sesak napas"],["Perjalanan keluhan","Makin berat"],["Riwayat","Belum terverifikasi"],["Pendamping","Keluarga"]],question:"Bagaimana tim sebaiknya merespons?",options:[
+  ["Lakukan asesmen segera, amati tanda bahaya, dan panggil tenaga klinis sesuai protokol.","Tepat: perubahan pernapasan yang memburuk perlu respons cepat dan penilaian langsung.",true],
+  ["Menganggap ini pasti sama dengan episode sebelumnya.","Tidak tepat: kondisi saat ini harus dinilai, meskipun ada riwayat serupa.",false],
+  ["Menunda komunikasi sampai pasien bisa menjelaskan seluruh riwayat.","Tidak tepat: jangan menunda eskalasi saat ada keluhan yang memburuk.",false]
+ ],learn:"Riwayat penyakit membantu, tetapi tidak menggantikan penilaian kondisi pasien saat ini."},
+ {title:"Demam pada anak",severity:"PERLU ASESMEN",level:"amber",story:"Anak usia sekolah dibawa orang tua karena demam sejak kemarin dan tampak lebih lemas dari biasanya. Informasi asupan cairan dan gejala lain perlu digali.",data:[["Pasien","Anak usia sekolah"],["Keluhan","Demam"],["Durasi","Sejak kemarin"],["Pendamping","Orang tua"]],question:"Informasi apa yang perlu diprioritaskan untuk dikumpulkan?",options:[
+  ["Kondisi umum, tingkat kesadaran, asupan cairan, gejala penyerta, dan tanda vital sesuai kewenangan.","Tepat: kumpulkan gambaran menyeluruh dan cari tanda bahaya untuk menentukan urgensi.",true],
+  ["Hanya menanyakan angka suhu tubuh.","Belum cukup: kondisi umum dan gejala lain juga penting.",false],
+  ["Langsung menyimpulkan penyebab demam tanpa pemeriksaan.","Tidak tepat: penyebab tidak bisa dipastikan dari cerita singkat saja.",false]
+ ],learn:"Pada pasien anak, kondisi umum, perubahan perilaku, asupan, dan tanda bahaya perlu diperhatikan."},
+ {title:"Cedera setelah jatuh",severity:"ASESMEN TERARAH",level:"amber",story:"Pasien dewasa datang setelah terjatuh. Pasien mengeluh nyeri pada salah satu anggota gerak. Mekanisme jatuh dan kemungkinan cedera lain belum jelas.",data:[["Kejadian","Terjatuh"],["Keluhan","Nyeri anggota gerak"],["Mekanisme","Perlu dikaji"],["Cedera lain","Belum diketahui"]],question:"Apa pendekatan awal yang paling tepat?",options:[
+  ["Kaji mekanisme kejadian dan kondisi keseluruhan, identifikasi tanda bahaya, lalu koordinasikan pemeriksaan.","Tepat: jangan hanya berfokus pada bagian yang terasa nyeri; nilai kondisi secara menyeluruh.",true],
+  ["Menganggap cedera ringan karena pasien masih bisa berbicara.","Tidak tepat: kemampuan berbicara tidak menyingkirkan cedera serius.",false],
+  ["Langsung menyimpulkan tidak ada cedera lain.","Tidak tepat: perlu asesmen yang sesuai sebelum mengambil kesimpulan.",false]
+ ],learn:"Mekanisme cedera dan pemeriksaan menyeluruh membantu tim menghindari fokus yang terlalu sempit."}
+];
+const roleFocus = {
+ "Dokter IGD":"Fokus pada evaluasi klinis, menentukan kebutuhan konsultasi/pemeriksaan, dan koordinasi keputusan sesuai kompetensi.",
+ "Perawat IGD":"Fokus pada asesmen keperawatan, pemantauan, komunikasi perubahan kondisi, dan pelaksanaan instruksi yang sah.",
+ "Petugas Triage":"Fokus pada pengumpulan informasi awal, identifikasi tanda bahaya, prioritas berdasarkan protokol triase, dan alur pasien.",
+ "Koordinator IGD":"Fokus pada komunikasi tim, kesiapan sumber daya, alur pasien, dan eskalasi ketika kapasitas tertekan."
+};
+let role="Dokter IGD", index=0, score=0, completed=0, answered=false;
+const $=id=>document.getElementById(id);
+document.querySelectorAll(".role").forEach(btn=>btn.addEventListener("click",()=>{
+ document.querySelectorAll(".role").forEach(b=>b.classList.remove("selected"));
+ btn.classList.add("selected"); role=btn.dataset.role;
+}));
+function updateRole(){ $("activeRole").textContent=role; $("roleFocus").textContent=roleFocus[role]; }
+function start(){ $("intro").classList.add("hidden"); $("summary").classList.add("hidden"); $("game").classList.remove("hidden"); index=0;score=0;completed=0;updateRole();renderCase(); }
+function renderCase(){
+ const c=cases[index]; answered=false;
+ $("caseCount").textContent=`KASUS ${index+1}/${cases.length}`;
+ $("progressBar").style.width=`${(index/cases.length)*100}%`;
+ $("caseTitle").textContent=c.title; $("caseStory").textContent=c.story;
+ $("severity").textContent=c.severity; $("severity").className="tag "+c.level;
+ $("patientData").innerHTML=c.data.map(d=>`<div class="datum"><span>${d[0]}</span><strong>${d[1]}</strong></div>`).join("");
+ $("questionTitle").textContent=c.question;
+ $("choices").innerHTML="";
+ c.options.forEach((o,i)=>{const b=document.createElement("button");b.className="choice";b.innerHTML=`${String.fromCharCode(65+i)}. ${o[0]}`;b.addEventListener("click",()=>choose(i));$("choices").appendChild(b);});
+ $("feedback").classList.add("hidden");$("nextBtn").classList.add("hidden");
+ $("score").textContent=score+" poin";$("completed").textContent=completed+" dari 4";
+ $("learning").innerHTML="<li>Kenali informasi pasien.</li><li>Utamakan keselamatan dan komunikasi tim.</li><li>Gunakan protokol resmi dalam praktik nyata.</li>";
+}
+function choose(i){
+ if(answered)return;answered=true;const c=cases[index],opt=c.options[i];if(opt[2])score+=100;completed++;
+ [...$("choices").children].forEach((b,n)=>{b.disabled=true;if(c.options[n][2])b.style.borderColor="var(--green)";if(n===i&&!opt[2])b.style.borderColor="var(--red)";});
+ const f=$("feedback");f.classList.remove("hidden","bad");if(!opt[2])f.classList.add("bad");
+ f.innerHTML=`<strong>${opt[2]?"Keputusan tepat":"Mari evaluasi kembali"}</strong><p style="margin:6px 0">${opt[1]}</p><p style="margin:6px 0;color:var(--muted);font-size:13px"><b>Catatan:</b> ${c.learn}</p>`;
+ $("score").textContent=score+" poin";$("completed").textContent=completed+" dari 4";
+ $("learning").innerHTML=`<li>${c.learn}</li><li>Diskusikan keputusan dengan tim.</li>`;
+ $("nextBtn").textContent=index===cases.length-1?"Lihat hasil shift →":"Kasus berikutnya →";$("nextBtn").classList.remove("hidden");
+}
+function next(){if(index<cases.length-1){index++;renderCase();}else{ $("game").classList.add("hidden");$("summary").classList.remove("hidden");$("progressBar").style.width="100%";$("summaryText").textContent=`Kamu menyelesaikan ${completed} skenario dengan skor ${score} dari 400 poin. Gunakan pembahasan sebagai bahan refleksi, bukan sebagai standar kompetensi klinis.`;}}
+$("startBtn").addEventListener("click",start);$("nextBtn").addEventListener("click",next);$("playAgain").addEventListener("click",start);$("restart").addEventListener("click",start);
+$("roleSwitch").addEventListener("click",()=>{const roles=Object.keys(roleFocus);role=roles[(roles.indexOf(role)+1)%roles.length];updateRole();});
+</script>
+</body>
+</html>
